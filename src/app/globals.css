@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
+/* Light theme is the default; dark theme is opted into with <html data-theme="dark"> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where(:root:not([data-theme="dark"]), :root:not([data-theme="dark"]) *));
+
+/* ---------- Brand palette (fixed) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0F1F1C; /* Pine Ink */
+  --surface: #17302B; /* Pine Surface */
+  --primary: #2BB39A; /* Teal */
+  --accent: #F2A93B; /* Amber */
+  --coral: #E0714F; /* Terracotta */
+  --paper: #F8F5EF; /* Sand */
+  --muted: #AFC2BC; /* Sage */
+
+  /* ---------- Semantic tokens (light default) ---------- */
+  --bg: var(--paper);
+  --bg-elevated: #ffffff;
+  --fg: var(--ink);
+  --fg-muted: #4D615C; /* darker Sage for AA contrast on Sand */
+  --line: rgb(15 31 28 / 0.12);
+  --line-strong: rgb(15 31 28 / 0.24);
+  --link: #0E7562; /* deeper Teal for AA contrast on Sand */
+  --highlight: #8C5A0A; /* deeper Amber for AA contrast on Sand */
+  --glow: rgb(43 179 154 / 0.12);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --bg-elevated: var(--surface);
+  --fg: var(--paper);
+  --fg-muted: var(--muted);
+  --line: rgb(175 194 188 / 0.16);
+  --line-strong: rgb(175 194 188 / 0.32);
+  --link: var(--primary);
+  --highlight: var(--accent);
+  --glow: rgb(43 179 154 / 0.18);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* brand */
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-coral: var(--coral);
+  --color-paper: var(--paper);
+  --color-mist: var(--muted);
+  /* semantic (theme-aware) */
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-link: var(--link);
+  --color-highlight: var(--highlight);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6); }
+  50% { box-shadow: 0 0 0 6px rgb(74 222 128 / 0); }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(43 179 154 / 0.4);
+  color: var(--fg);
+}
+
+/* Visible Teal focus ring everywhere (WCAG 2.2) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Shared component classes ---------- */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section {
+  @apply py-20 sm:py-28;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-elevated/60 backdrop-blur-sm;
+}
+@utility kicker {
+  @apply font-display text-lg italic text-highlight;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,background-color,box-shadow,color] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-ink hover:bg-[#45C7AE] hover:shadow-[0_0_0_6px_var(--glow)];
+}
+@utility btn-gold {
+  @apply btn bg-accent text-ink hover:bg-[#F5BB62] hover:shadow-[0_0_0_6px_rgb(242_169_59/0.2)];
+}
+@utility btn-ghost {
+  @apply btn border border-line-strong text-fg hover:border-primary hover:text-link;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated/70 px-3 py-1 text-xs text-fg;
+}
+@utility link-underline {
+  @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:text-link hover:decoration-primary;
+}
+
+/* Soft noise/glow background used behind the hero */
+.bg-aurora {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgb(43 179 154 / 0.12), transparent 70%),
+    radial-gradient(40% 40% at 0% 30%, rgb(242 169 59 / 0.10), transparent 70%);
+}
+[data-theme="dark"] .bg-aurora {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgb(43 179 154 / 0.14), transparent 70%),
+    radial-gradient(40% 40% at 0% 30%, rgb(242 169 59 / 0.05), transparent 70%);
 }
