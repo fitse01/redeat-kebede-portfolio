@@ -33,7 +33,7 @@ Personal portfolio of **Redeat Kebede**, a full-stack developer based in Virgini
 Requirements: Node.js 20 or newer, npm, and Google Chrome or Chromium (only for the CV, cover and docs scripts).
 
 ```bash
-git clone https://github.com/fitse01/redeat-kebede-portfolio.git
+git clone https://github.com/Redumaritclass223/redeat-kebede-portfolio.git
 cd redeat-kebede-portfolio
 npm install
 npm run dev
