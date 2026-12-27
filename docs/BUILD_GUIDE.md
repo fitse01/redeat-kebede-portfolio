@@ -81,7 +81,7 @@ portfolio/
 │   ├── BUILD_GUIDE.md        # This guide
 │   └── BUILD_GUIDE.pdf       # Printable copy
 ├── public/
-│   ├── cv/FitsumTafese.pdf   # Sample CV (replace with hers)
+│   ├── cv/RedeatKebede-CV.pdf  # Her CV (built from scripts/cv/resume.html)
 │   └── images/me.jpeg        # Her portrait
 ├── scripts/
 │   └── build-docs-pdf.sh     # Regenerates BUILD_GUIDE.pdf
@@ -92,9 +92,9 @@ portfolio/
 │   │   ├── work/[slug]/      # Project case-study pages
 │   │   ├── sitemap.ts        # /sitemap.xml
 │   │   ├── robots.ts         # /robots.txt
-│   │   ├── manifest.ts       # /manifest.webmanifest
-│   │   ├── opengraph-image.tsx  # Social share image (1200×630)
-│   │   ├── apple-icon.tsx    # iOS home-screen icon
+│   │   ├── manifest.webmanifest  # App name, colors and icon
+│   │   ├── opengraph-image.png  # Social share image (1200×630)
+│   │   ├── apple-icon.png    # iOS home-screen icon
 │   │   ├── icon.svg          # Favicon (‹R/›)
 │   │   ├── not-found.tsx     # 404 page
 │   │   └── globals.css       # Design tokens, themes, utilities
@@ -242,15 +242,15 @@ These help Google understand who she is and link her name to the site.
 |---|---|---|
 | `/sitemap.xml` | `sitemap.ts` | Home and all 5 project pages, with last-modified dates and image entries |
 | `/robots.txt` | `robots.ts` | Allows everything except `/api/` and points to the sitemap. Previews block everything |
-| `/manifest.webmanifest` | `manifest.ts` | App name, colors and icon |
-| `/opengraph-image` | `opengraph-image.tsx` | 1200×630 share card |
-| `/apple-icon` | `apple-icon.tsx` | 180×180 home-screen icon |
+| `/manifest.webmanifest` | `manifest.webmanifest` | App name, colors and icon |
+| `/opengraph-image.png` | `opengraph-image.png` | 1200×630 share card |
+| `/apple-icon.png` | `apple-icon.png` | 180×180 home-screen icon |
 
 ### 5.5 On-page signals
 - The `<h1>` reads "Hi, I'm **Redeat Kebede**", with her full name visible.
 - Her photo's alt text: "Redeat Kebede, full-stack developer based in Virginia".
 - The About text mentions "full-stack developer in Virginia".
-- Project pages have their own titles ("Tena Health — case study"), descriptions mentioning her name and stack, and their own canonical URLs.
+- Project pages have their own titles ("ChatGPT Clone | Case study"), descriptions mentioning her name and stack, and their own canonical URLs.
 
 ### 5.6 Performance (a ranking factor)
 - Static pre-rendering and the Vercel CDN.
@@ -343,7 +343,7 @@ Search the codebase for `TODO(redeat)` to find every placeholder that still need
 
 ## 9. Placeholders still to replace before launch
 
-- **CV:** `public/cv/FitsumTafese.pdf` is a sample. Replace it with her real CV.
+- **CV:** `public/cv/RedeatKebede-CV.pdf` is generated from `scripts/cv/resume.html`. Add her education and work history there, then run `npm run build:cv`.
 - **Testimonials:** the three quotes are placeholders. Use real ones, with permission.
 - **Contact handles:** the WhatsApp number (`+1 555-555-0123`) and the Telegram, GitHub and LinkedIn handles are placeholders.
 - **Projects:** project text and the Unsplash cover images should become her real case studies and screenshots.
@@ -367,3 +367,31 @@ bash scripts/build-docs-pdf.sh
 ```
 
 The script converts this Markdown to styled HTML and prints it to `docs/BUILD_GUIDE.pdf` with headless Chrome.
+
+## Deploying to shared hosting (Hostinger)
+
+Shared hosting serves plain files through Apache and does not run a Next.js server, so the site is exported as static HTML.
+
+```bash
+SITE_URL=https://redeatkebede.com npm run export:static
+```
+
+`scripts/export-static.mjs` builds with `STATIC_EXPORT=1`. In that mode `next.config.ts` turns on `output: "export"` and `trailingSlash`, turns off Cache Components, Partial Prefetching and the image optimizer, and builds only `.tsx` routes. The script then writes `robots.txt`, `sitemap.xml` and an Apache `.htaccess` (HTTPS and www redirects, 404 page, caching), and zips everything into `portfolio-static.zip`.
+
+Upload the zip into `public_html/` with Hostinger's File Manager and extract it there, so `index.html` sits directly in `public_html/`. The Vercel build (`npm run build`) is unchanged.
+
+## Contact form email (EmailJS)
+
+The contact form sends messages to redukebede718@gmail.com through EmailJS (free plan, 200 emails a month). It works on Vercel and on Hostinger because the browser calls EmailJS directly; there is no server.
+
+- Code: `src/lib/contact-email.ts`. The Service ID, Template ID and Public Key live there (env overrides: `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`, `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`, optional `NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID`). These are public by design. The EmailJS private key is never used in this project.
+- Spam protection: a hidden honeypot field and a 3 second minimum before a message can be sent.
+- Email designs: `docs/email-templates/notification.html` (to Redeat) and `docs/email-templates/auto-reply.html` (to the visitor). Paste each into the EmailJS template code editor; the settings to use are in the comment at the top of each file.
+- Template variables sent: `name`, `email`, `reply_to`, `subject`, `message`, `sent_at` (plus `from_name`, `from_email`, `title`, `time` for EmailJS's default template).
+
+## Regenerating assets
+
+- `npm run build:cv` exports her one-page CV to `public/cv/RedeatKebede-CV.pdf`.
+- `npm run build:covers` renders the project cover mockups in `scripts/covers/` to `public/images/work/`.
+- `npm run check:dashes` fails if an em or en dash appears in the source or the static export.
+

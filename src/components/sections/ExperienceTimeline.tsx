@@ -94,7 +94,7 @@ export function ExperienceTimeline() {
                 <span className={cn("absolute -left-[2.15rem] top-1.5 h-3 w-3 rounded-full ring-4 ring-bg sm:-left-[2.65rem]", colors.dot)} aria-hidden />
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                   <p className={cn("text-sm font-medium", colors.icon)}>
-                    {formatMonth(item.start)} <span className="text-muted">—</span> {item.end ? formatMonth(item.end) : ui.present}
+                    {formatMonth(item.start)} <span className="text-muted">to</span> {item.end ? formatMonth(item.end) : ui.present}
                   </p>
                   <p className="text-sm text-muted">{item.location ?? null}</p>
                 </div>

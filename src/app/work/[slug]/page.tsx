@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const project = getProject(slug);
   if (!project) notFound();
 
-  const title = `${project.title} — case study`;
+  const title = `${project.title} | Case study`;
   const description = `${project.summary} Built by Redeat Kebede with ${project.stack.slice(0, 4).join(", ")}.`;
   const url = `/work/${project.slug}`;
   const images = [{ url: project.coverUrl, alt: project.coverAlt }];
@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: RouteProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const url = `${SITE_URL}/work/${project.slug}`;
+  const url = `${SITE_URL}/work/${project.slug}/`;
   const image = project.coverUrl.startsWith("http") ? project.coverUrl : `${SITE_URL}${project.coverUrl}`;
   const graph = {
     "@context": "https://schema.org",
@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: RouteProps) {
         "@type": "CreativeWork",
         "@id": `${url}#work`,
         name: project.title,
-        headline: `${project.title} — case study`,
+        headline: `${project.title} | Case study`,
         description: project.summary,
         url,
         image,

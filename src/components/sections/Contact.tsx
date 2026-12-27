@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Loader2, Send } from "lucide-react";
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { portfolio, visibleSocials } from "@/content/portfolio";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { visibleSocials } from "@/content/portfolio";
 import type { SocialLink, SocialPlatform } from "@/content/types";
 import { ui } from "@/content/ui";
 import { openChat } from "@/lib/ui-events";
+import { sendContactMessage } from "@/lib/contact-email";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -38,9 +39,9 @@ const copy = {
   messageError: "Please enter at least 20 characters.",
   messageTooLong: "Please keep your message under 2000 characters.",
   fixErrors: "Please fix the highlighted fields and try again.",
-  sent: "Thanks — your message was sent. I’ll get back to you within a day.",
-  mailtoOpened: "Your mail app should be open with a draft addressed to me. I’ll reply within a day.",
-  failed: "Something went wrong. Please try again or email me directly.",
+  sent: "Thanks, your message is on its way. I’ll get back to you within a day.",
+  tooFast: "That was quick! Please take a second to check your message, then send it again.",
+  failed: "Sorry, the message didn’t go through. Please try again, or reach me on WhatsApp or by email.",
 };
 
 type FormField = "name" | "email" | "subject" | "message";
@@ -84,6 +85,11 @@ export function Contact() {
   const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const socials = visibleSocials.filter((social) => quickPlatforms.includes(social.platform));
+  // Bots fill and submit forms instantly; people take a few seconds.
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   function validate(nextValues: FormValues): FormErrors {
     const nextErrors: FormErrors = {};
@@ -118,23 +124,21 @@ export function Contact() {
     }
     if (values.company.trim()) return;
 
+    if (Date.now() - openedAt.current < 3000) {
+      setStatus({ type: "error", message: copy.tooFast });
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (apiUrl) {
-        const response = await fetch(`${apiUrl.replace(/\/+$/, "")}/api/public/contact`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: values.name.trim(), email: values.email.trim(), subject: values.subject.trim(), message: values.message.trim() }),
-        });
-        if (!response.ok) throw new Error("Contact request failed");
-        setValues({ name: "", email: "", subject: "", message: "", company: "" });
-        setStatus({ type: "success", message: copy.sent });
-      } else {
-        const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
-        window.location.href = `mailto:${portfolio.profile.email}?subject=${encodeURIComponent(values.subject.trim())}&body=${encodeURIComponent(body)}`;
-        setStatus({ type: "success", message: copy.mailtoOpened });
-      }
+      await sendContactMessage({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      });
+      setValues({ name: "", email: "", subject: "", message: "", company: "" });
+      setStatus({ type: "success", message: copy.sent });
     } catch {
       setStatus({ type: "error", message: copy.failed });
     } finally {
@@ -188,13 +192,12 @@ export function Contact() {
               <label htmlFor="contact-company">{copy.company}</label>
               <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" value={values.company} onChange={(event) => updateField("company", event)} />
             </div>
-            {/* TODO(NFR-06): add Cloudflare Turnstile before production submission. */}
             <div className="flex flex-wrap items-center gap-4">
               <button type="submit" className="btn-primary" disabled={submitting} aria-busy={submitting}>
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
                 {submitting ? copy.sending : copy.send}
               </button>
-              <p className="min-h-6 text-sm text-muted" aria-live="polite" role="status">{status?.message}</p>
+              <p className={`min-h-6 text-sm ${status?.type === "error" ? "text-coral" : "text-muted"}`} aria-live="polite" role="status">{status?.message}</p>
             </div>
           </form>
 

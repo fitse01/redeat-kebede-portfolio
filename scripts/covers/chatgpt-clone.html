@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+:root{--bg:radial-gradient(circle at 20% 20%,#2BB39A 0,#17302B 55%,#0F1F1C 100%)}
+.bar{background:#2a2a2e}.url{background:#3a3a40;color:#aab}
+.side{width:280px;background:#171719;color:#ddd;padding:18px;display:flex;flex-direction:column;gap:6px}
+.new{border:1px solid #3a3a3f;border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.lbl{font-size:12px;color:#888;margin:10px 4px 4px;text-transform:uppercase;letter-spacing:.08em}
+.it{padding:10px 12px;border-radius:8px;font-size:14px;color:#cfcfd4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it.on{background:#2b2b30;color:#fff}
+.main{flex:1;background:#212124;color:#ececf1;display:flex;flex-direction:column}
+.hd{height:56px;border-bottom:1px solid #2f2f33;display:flex;align-items:center;padding:0 28px;font-size:16px;font-weight:600}
+.thread{flex:1;padding:30px 120px;display:flex;flex-direction:column;gap:26px;overflow:hidden}
+.u{align-self:flex-end;background:#2f2f34;padding:14px 18px;border-radius:18px;font-size:16px;max-width:520px}
+.a{display:flex;gap:16px;font-size:16px;line-height:1.6}
+.av{width:34px;height:34px;border-radius:50%;background:#2BB39A;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0F1F1C}
+pre{margin-top:12px;background:#0d0d0f;border-radius:10px;padding:16px 18px;font:14px/1.6 "JetBrains Mono",monospace;color:#d4d4d4}
+.k{color:#c586c0}.s{color:#ce9178}.f{color:#dcdcaa}.c{color:#6a9955}
+.inp{margin:0 120px 26px;border:1px solid #3a3a40;border-radius:16px;padding:16px 20px;color:#8e8ea0;font-size:16px;display:flex;justify-content:space-between}
+.send{width:34px;height:34px;border-radius:10px;background:#2BB39A}
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">chatgpt-clone-redu7.vercel.app</span></div>
+<div class="app"><div class="side"><div class="new">＋ New chat</div><div class="lbl">Today</div><div class="it on">Save chat history in MySQL</div><div class="it">Explain JWT in simple words</div><div class="it">Plan a weekend in Richmond</div><div class="lbl">Previous 7 days</div><div class="it">React useEffect cleanup</div><div class="it">Write a cover letter</div><div class="it">SQL join examples</div><div class="it">Gemini vs other models</div></div>
+<div class="main"><div class="hd">Save chat history in MySQL</div><div class="thread">
+<div class="u">How do I save each chat message to MySQL from my Express API?</div>
+<div class="a"><div class="av">AI</div><div>Create a <b>messages</b> table linked to a conversation, then insert a row every time the user or the model sends a message:
+<pre><span class="k">const</span> [result] = <span class="k">await</span> db.<span class="f">query</span>(
+  <span class="s">"INSERT INTO messages (conversation_id, role, content) VALUES (?, ?, ?)"</span>,
+  [conversationId, <span class="s">"user"</span>, message]
+);
+<span class="c">// then send the full history to Gemini</span></pre></div></div>
+</div><div class="inp">Message the assistant…<span class="send"></span></div></div></div></div></body></html>

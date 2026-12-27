@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SEO_TITLE, template: `%s | ${profile.name}` },
   description: SEO_DESCRIPTION,
-  applicationName: `${profile.name} — Portfolio`,
+  applicationName: `${profile.name} | Portfolio`,
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
   publisher: profile.name,

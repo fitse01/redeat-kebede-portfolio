@@ -16,10 +16,10 @@ import { BrandIcon } from "@/components/ui/BrandIcon";
 import { GradientDivider } from "@/components/ui/GradientDivider";
 
 const categoryLabels: Record<ProjectCategory, string> = {
-  Web: "Web",
-  Mobile: "Mobile",
-  Backend: "Backend",
-  Design: "Design",
+  AI: "AI",
+  "Full-stack": "Full-stack",
+  Frontend: "Frontend",
+  "E-commerce": "E-commerce",
 };
 
 const copy = {

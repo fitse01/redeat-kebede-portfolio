@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+:root{--bg:radial-gradient(circle at 15% 85%,#F2A93B 0,#8C5A0A 30%,#17302B 70%,#0F1F1C 100%)}
+.side{width:250px;background:#0F1F1C;color:#AFC2BC;padding:22px 16px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.brand{color:#fff;font-weight:800;font-size:20px;margin:0 8px 24px}.brand b{color:#F2A93B}
+.it{padding:11px 12px;border-radius:8px}.it.on{background:#17302B;color:#fff;border-left:3px solid #F2A93B}
+.main{flex:1;background:#F8F5EF;padding:28px 34px;display:flex;flex-direction:column;gap:22px;color:#0F1F1C}
+.top{display:flex;justify-content:space-between;align-items:center}.top h2{font-size:26px}.btn{background:#0E7562;color:#fff;padding:11px 18px;border-radius:9px;font-weight:600;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.st{background:#fff;border:1px solid #e3ddd2;border-radius:12px;padding:18px}.st p{font-size:13px;color:#4D615C}.st b{display:block;font-size:30px;margin-top:6px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3ddd2;border-radius:12px;overflow:hidden;font-size:15px}
+th{background:#eef2f0;text-align:left;padding:13px 16px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#4D615C}td{padding:14px 16px;border-top:1px solid #efe9df}
+.pill{padding:5px 11px;border-radius:99px;font-size:13px;font-weight:600}.g{background:#d9f2ec;color:#0E7562}.y{background:#fdeccf;color:#8C5A0A}.r{background:#fbe1d8;color:#a8452a}
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="url">garage-app · admin/orders</span></div>
+<div class="app"><div class="side"><div class="brand">Garage<b>App</b></div><div class="it">Dashboard</div><div class="it on">Orders</div><div class="it">New order</div><div class="it">Customers</div><div class="it">Vehicles</div><div class="it">Employees</div><div class="it">Services</div></div>
+<div class="main"><div class="top"><h2>Service orders</h2><span class="btn">＋ New order</span></div>
+<div class="stats"><div class="st"><p>Open orders</p><b>18</b></div><div class="st"><p>In progress</p><b>7</b></div><div class="st"><p>Ready for pickup</p><b>4</b></div><div class="st"><p>Customers</p><b>212</b></div></div>
+<table><tr><th>Order</th><th>Customer</th><th>Vehicle</th><th>Services</th><th>Received by</th><th>Status</th></tr>
+<tr><td>#1042</td><td>Daniel Brooks</td><td>2019 Toyota Camry</td><td>Oil change, brake pads</td><td>Sara M.</td><td><span class="pill y">In progress</span></td></tr>
+<tr><td>#1041</td><td>Hana Tesfaye</td><td>2021 Honda CR-V</td><td>Tire rotation</td><td>Mike R.</td><td><span class="pill g">Completed</span></td></tr>
+<tr><td>#1040</td><td>Luis Ortega</td><td>2016 Ford F-150</td><td>Engine diagnostics</td><td>Sara M.</td><td><span class="pill r">Received</span></td></tr>
+<tr><td>#1039</td><td>Emily Carter</td><td>2020 Subaru Outback</td><td>A/C repair</td><td>John D.</td><td><span class="pill y">In progress</span></td></tr>
+<tr><td>#1038</td><td>Samuel Lee</td><td>2018 Nissan Altima</td><td>Battery replacement</td><td>Mike R.</td><td><span class="pill g">Completed</span></td></tr></table>
+</div></div></div></body></html>

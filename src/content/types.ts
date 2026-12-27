@@ -49,7 +49,7 @@ export interface Profile {
   githubUsername: string;
 }
 
-export type ServiceIcon = "web" | "api" | "mobile" | "accessibility";
+export type ServiceIcon = "web" | "api" | "mobile" | "ai" | "accessibility";
 
 export interface Service {
   title: string;
@@ -63,7 +63,7 @@ export interface About {
   values: { title: string; body: string }[];
 }
 
-export type SkillGroup = "Frontend" | "Backend" | "Mobile" | "DevOps" | "Design";
+export type SkillGroup = "Frontend" | "Backend" | "Data & APIs" | "Tools";
 
 export interface Skill {
   name: string;
@@ -73,7 +73,7 @@ export interface Skill {
   order: number;
 }
 
-export type ProjectCategory = "Web" | "Mobile" | "Backend" | "Design";
+export type ProjectCategory = "AI" | "Full-stack" | "Frontend" | "E-commerce";
 
 export interface Project {
   slug: string;
@@ -136,10 +136,7 @@ export interface Post {
 }
 
 export interface GithubSnapshot {
-  /** 7 rows (days) x N weeks of contribution counts; placeholder until FR-08 lands */
-  contributions: number[][];
-  totalLastYear: number;
-  latestRepos: { name: string; description: string; language: string; stars: number; url: string; updated: string }[];
+  repos: { name: string; description: string; language: string; url: string }[];
 }
 
 export type ChatActionKind = "project" | "cv" | "whatsapp" | "telegram" | "email" | "link";

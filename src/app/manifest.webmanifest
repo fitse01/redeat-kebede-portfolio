@@ -1,0 +1,10 @@
+{
+  "name": "Redeat Kebede | Full-Stack Developer",
+  "short_name": "Redeat",
+  "description": "Redeat Kebede is a full-stack developer in Virginia building fast, accessible web and mobile apps with Next.js, React, Node.js and PostgreSQL.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#F8F5EF",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -34,7 +34,7 @@ export function Blog() {
         <RevealGroup className="grid gap-5 md:grid-cols-3">
           {posts.map((post) => (
             <RevealItem key={post.slug} as="article" className="card group flex h-full flex-col p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/40">
-              {/* TODO: Phase 2 — add the published blog detail route. */}
+              {/* TODO: Phase 2: add the published blog detail route. */}
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 <span aria-hidden> · </span>

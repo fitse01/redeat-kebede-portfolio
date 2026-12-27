@@ -6,14 +6,14 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { ui } from "@/content/ui";
 
-const groupOrder = ["Frontend", "Backend", "Mobile", "DevOps", "Design"] as const;
+const groupOrder = ["Frontend", "Backend", "Data & APIs", "Tools"] as const;
 
 export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="section">
       <div className="container-page">
         <SectionHeading id="skills-title" index="03" kicker={ui.skills} title="Tools I reach for" />
-        <RevealGroup className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="grid gap-4 md:grid-cols-2">
           {groupOrder.map((group) => {
             const skills = portfolio.skills.filter((skill) => skill.group === group).sort((a, b) => a.order - b.order);
             return (

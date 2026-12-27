@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/ui-events";
 
 /**
- * ‹R/› — Redeat's initial inside code angle brackets.
+ * ‹R/›: Redeat's initial inside code angle brackets.
  * Brackets draw themselves on load, then the letter fades up.
  */
 export function LogoMark({
@@ -73,7 +73,7 @@ export function LogoMark({
   );
 }
 
-/** "redeat kebede" — serif italic first name, sans surname, lowercase. */
+/** "redeat kebede": serif italic first name, sans surname, lowercase. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("text-lg leading-none tracking-tight lowercase", className)}>

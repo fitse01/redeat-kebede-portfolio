@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "export:static": "node scripts/export-static.mjs",
+    "check:dashes": "node scripts/check-dashes.mjs",
+    "build:cv": "bash scripts/build-cv.sh",
+    "build:covers": "bash scripts/build-covers.sh"
   },
   "dependencies": {
     "clsx": "^2.1.1",

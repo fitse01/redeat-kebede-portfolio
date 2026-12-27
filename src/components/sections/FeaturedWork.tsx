@@ -14,14 +14,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/ui-events";
 
 const categoryLabels: Record<ProjectCategory, string> = {
-  Web: "Web",
-  Mobile: "Mobile",
-  Backend: "Backend",
-  Design: "Design",
+  AI: "AI",
+  "Full-stack": "Full-stack",
+  Frontend: "Frontend",
+  "E-commerce": "E-commerce",
 };
 
 const copy = {
-  description: "A few products I’ve taken from a useful question to a shipped, measurable outcome.",
+  description: "Four web apps I designed and built myself, from the database to the last button.",
   filterLabel: "Filter case studies by category",
   stack: "stack",
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Accessibility, ArrowRight, MapPin, MonitorSmartphone, Server, Smartphone, Sparkles, Star, type LucideIcon } from "lucide-react";
+import { Accessibility, ArrowRight, MapPin, MonitorSmartphone, Server, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import type { ServiceIcon } from "@/content/types";
 import { openChat } from "@/lib/ui-events";
@@ -14,15 +14,14 @@ import { ui } from "@/content/ui";
 const glanceCopy = {
   shortVersion: "The short version",
   yearsExperience: "years of experience",
-  projectsShipped: "projects shipped",
+  projectsShipped: "full apps built",
   location: "Based in",
   localTime: "Local time (ET)",
   currentFocus: "Current focus",
   techStack: "Tech stack",
-  githubActivity: "GitHub activity",
-  contributions: "contributions in the last year",
-  latestRepos: "Latest repositories",
-  stars: "stars",
+  githubActivity: "On GitHub",
+  latestRepos: "Public repositories",
+  viewProfile: "View all on GitHub",
   howICanHelp: "How I can help",
   startProject: "Start a project",
   askAi: "Ask my AI",
@@ -76,52 +75,33 @@ function SkillMarquee() {
   );
 }
 
-function GithubHeatmap() {
-  const { github } = portfolio;
-  const weeks = github.contributions[0]?.length ?? 0;
-
-  const levelClass = (value: number) => {
-    if (value >= 10) return "bg-primary/95";
-    if (value >= 6) return "bg-primary/70";
-    if (value >= 3) return "bg-primary/45";
-    if (value >= 1) return "bg-primary/25";
-    return "bg-primary/10";
-  };
+function GithubRepos() {
+  const { github, profile } = portfolio;
 
   return (
     <div className="mt-5">
-      <div
-        className="overflow-x-auto"
-        role="img"
-        aria-label={`${glanceCopy.githubActivity}: ${github.totalLastYear} ${glanceCopy.contributions}`}
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{glanceCopy.latestRepos}</p>
+      <div className="mt-3 grid gap-2">
+        {github.repos.slice(0, 3).map((repo) => (
+          <a key={repo.name} href={repo.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line px-4 py-3 transition-colors hover:border-primary">
+            <span className="block truncate font-mono text-sm text-fg">{repo.name}</span>
+            <span className="mt-1 block text-xs text-muted">{repo.description}</span>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-muted">
+              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
+              {repo.language}
+            </span>
+          </a>
+        ))}
+      </div>
+      <a
+        href={`https://github.com/${profile.githubUsername}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-link hover:underline"
       >
-        <div className="flex min-w-max gap-1" aria-hidden="true">
-          {Array.from({ length: weeks }, (_, week) => (
-            <div key={week} className="grid grid-rows-7 gap-1">
-              {Array.from({ length: 7 }, (_, day) => (
-                <span key={`${week}-${day}`} className={`h-2.5 w-2.5 rounded-[3px] ${levelClass(github.contributions[day]?.[week] ?? 0)}`} />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <p className="mt-3 font-mono text-xs text-muted">
-        <span className="text-fg">{github.totalLastYear}</span> {glanceCopy.contributions}
-      </p>
-      <div className="mt-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{glanceCopy.latestRepos}</p>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {github.latestRepos.slice(0, 2).map((repo) => (
-            <a key={repo.name} href={repo.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-line px-3 py-2 transition-colors hover:border-primary">
-              <span className="block truncate text-sm text-fg">{repo.name}</span>
-              <span className="mt-1 flex items-center gap-2 text-xs text-muted">
-                <span>{repo.language}</span>
-                <span className="inline-flex items-center gap-1"><Star className="h-3 w-3 text-accent" aria-hidden />{repo.stars} {glanceCopy.stars}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
+        {glanceCopy.viewProfile}
+        <ArrowRight className="h-4 w-4" aria-hidden />
+      </a>
     </div>
   );
 }
@@ -130,6 +110,7 @@ const serviceIcons: Record<ServiceIcon, LucideIcon> = {
   web: MonitorSmartphone,
   api: Server,
   mobile: Smartphone,
+  ai: Sparkles,
   accessibility: Accessibility,
 };
 
@@ -219,7 +200,7 @@ export function AtAGlance() {
               <p className="text-sm text-muted">{glanceCopy.githubActivity}</p>
               <span className="font-mono text-xs text-muted">@{profile.githubUsername}</span>
             </div>
-            <GithubHeatmap />
+            <GithubRepos />
           </RevealItem>
 
           <RevealItem className="card p-6 transition-colors hover:border-primary/40 lg:col-span-2">

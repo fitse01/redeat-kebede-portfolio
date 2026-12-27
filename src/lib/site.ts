@@ -1,4 +1,4 @@
-import { portfolio } from "@/content/portfolio";
+import { links, portfolio } from "@/content/portfolio";
 
 /**
  * Single source of truth for the public site address and SEO constants.
@@ -10,18 +10,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://redeat-keb
 export const isProduction = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 
 /** Bump when content changes meaningfully (used by the sitemap). */
-export const CONTENT_UPDATED = "2026-12-17";
+export const CONTENT_UPDATED = "2026-12-25";
 
-export const SEO_TITLE = `${portfolio.profile.name} — Full-Stack Developer in Virginia`;
+export const SEO_TITLE = `${portfolio.profile.name} | Full-Stack Developer in Virginia`;
 export const SEO_DESCRIPTION =
-  "Redeat Kebede is a full-stack developer in Virginia building fast, accessible web and mobile apps with Next.js, React, Node.js and PostgreSQL.";
+  "Redeat Kebede is a full-stack developer in Virginia building web apps with React, Node.js, Express and MySQL, including AI chat, e-commerce and management systems.";
 
-/**
- * Her REAL public profiles (LinkedIn, GitHub, …) for structured data `sameAs`.
- * TODO(redeat): add the real URLs — never placeholders, or Google may link
- * her name to someone else's account.
- */
-export const VERIFIED_PROFILES: string[] = [];
+/** Her real public profiles, used for structured data `sameAs`. */
+export const VERIFIED_PROFILES: string[] = [links.github, links.linkedin, links.telegram];
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

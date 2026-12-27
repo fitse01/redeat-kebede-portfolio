@@ -225,7 +225,7 @@ export function CommandPalette() {
     if (!value) return;
     const command = selected ?? commands.find((item) => item.command === value);
     if (!command) {
-      addHistory(`command not found: ${value} — try /help`);
+      addHistory(`command not found: ${value}. Try /help`);
       setQuery("");
       return;
     }
@@ -286,7 +286,7 @@ export function CommandPalette() {
       case "/help":
         addHistory([
           copy.helpHeading,
-          ...commands.filter((item) => !item.hidden).map((item) => `${item.command} — ${item.description}`),
+          ...commands.filter((item) => !item.hidden).map((item) => `${item.command}  ${item.description}`),
         ]);
         break;
       case "/clear":

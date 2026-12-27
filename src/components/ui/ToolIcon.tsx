@@ -1,4 +1,18 @@
 import {
+  siAxios,
+  siCss,
+  siFirebase,
+  siGit,
+  siGithub,
+  siGooglegemini,
+  siHtml5,
+  siJavascript,
+  siJsonwebtokens,
+  siMysql,
+  siPostman,
+  siReactrouter,
+  siStripe,
+  siVite,
   siDocker,
   siExpo,
   siExpress,
@@ -47,6 +61,20 @@ export const toolIcons = {
   linux: siLinux,
   figma: siFigma,
   storybook: siStorybook,
+  javascript: siJavascript,
+  html5: siHtml5,
+  css: siCss,
+  vite: siVite,
+  reactrouter: siReactrouter,
+  axios: siAxios,
+  mysql: siMysql,
+  firebase: siFirebase,
+  stripe: siStripe,
+  gemini: siGooglegemini,
+  jwt: siJsonwebtokens,
+  git: siGit,
+  github: siGithub,
+  postman: siPostman,
 } satisfies Record<string, SimpleIcon>;
 
 export type ToolIconKey = keyof typeof toolIcons;
@@ -63,7 +91,7 @@ export function hasToolIcon(key: string): key is ToolIconKey {
   return key in toolIcons;
 }
 
-/** Decorative logo — the visible skill name is the accessible label. */
+/** Decorative logo. The visible skill name is the accessible label. */
 export function ToolIcon({ name, className }: { name: string; className?: string }) {
   if (!hasToolIcon(name)) return null;
   const icon = toolIcons[name];

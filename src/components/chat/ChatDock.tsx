@@ -564,7 +564,7 @@ export function ChatDock() {
     if (!action.href.startsWith("#")) return;
     const target = document.querySelector(action.href);
     if (!target) {
-      // Not on the landing page (e.g. /work/[slug]) — let the browser go to /#section.
+      // Not on the landing page (e.g. /work/[slug]), so let the browser go to /#section.
       event.preventDefault();
       router.push(`/${action.href}`);
       return;
